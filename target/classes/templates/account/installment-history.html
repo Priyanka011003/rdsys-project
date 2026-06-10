@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Installment History</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+   <div th:if="${session.loggedUser.role == 'ADMIN'}">
+    <a th:href="@{/admin/dashboard}" class="back-login-btn">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div th:if="${session.loggedUser.role == 'USER'}">
+    <a th:href="@{/user/dashboard}" class="back-login-btn">
+        ← Back to Dashboard
+    </a>
+</div>
+
+    <div class="welcome-section">
+        <h1>Installment History</h1>
+
+        <p>
+            Account Installment Details
+        </p>
+    </div>
+
+    <!-- ACCOUNT DETAILS -->
+
+    <div class="dashboard-card" style="margin-bottom:20px;">
+
+        <h3>Account Number</h3>
+        <h2 th:text="${account.accountNumber}"></h2>
+
+        <br>
+
+        <h3>Customer Name</h3>
+        <h2 th:text="${account.customerName}"></h2>
+
+    </div>
+
+    <!-- PAY BUTTON -->
+
+    <form th:action="@{'/pay-installment/' + ${account.id}}"
+          method="post">
+
+        <button type="submit"
+                class="btn-primary"
+                style="margin-bottom:20px;">
+            Pay Installment
+        </button>
+
+    </form>
+
+    <!-- INSTALLMENT TABLE -->
+
+    <div class="accounts-table-container">
+
+        <table class="accounts-table">
+
+            <thead>
+            <tr>
+                <th>Payment Date</th>
+                <th>Month</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="i : ${installments}">
+
+                <td th:text="${i.paymentDate}"></td>
+
+                <td th:text="${i.paymentMonth}"></td>
+
+                <td>
+                    ₹ <span th:text="${i.amount}"></span>
+                </td>
+
+                <td>
+                    <span class="status-badge"
+                          th:text="${i.status}">
+                    </span>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>User - My Accounts</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+<a href="/user/dashboard" class="back-login-btn">
+    ← Back to Dashboard
+</a>
+
+<h1>My RD Accounts</h1>
+
+<table class="accounts-table">
+
+<thead>
+<tr>
+    <th>Account No</th>
+    <th>Customer Name</th>
+    <th>Mobile</th>
+    <th>Monthly Deposit</th>
+    <th>Maturity Amount</th>
+    <th>Installment</th>
+    <th>Details</th>
+    <th>PDF</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="acc : ${accounts}">
+
+    <td th:text="${acc.accountNumber}"></td>
+    <td th:text="${acc.customerName}"></td>
+    <td th:text="${acc.mobile}"></td>
+    <td th:text="${acc.monthlyDeposit}"></td>
+    <td th:text="${acc.maturityAmount}"></td>
+
+    <td>
+        <a th:href="@{'/installment/' + ${acc.id}}"
+           class="btn-primary">
+            Installment
+        </a>
+    </td>
+
+    <td>
+       <a th:href="@{'/user/account-details/' + ${acc.id}}"
+   class="btn-primary">
+    View Details
+</a>
+</td>
+
+    <td>
+        <a th:href="@{'/download-receipt/' + ${acc.id}}"
+           class="btn-primary">
+            Download PDF
+        </a>
+    </td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Account</title>
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:#0f172a;
+            color:white;
+            position:fixed;
+            left:0;
+            top:0;
+            padding:25px 20px;
+        }
+
+        .sidebar h2{
+            margin-bottom:30px;
+            font-size:28px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:#cbd5e1;
+            text-decoration:none;
+            padding:14px;
+            border-radius:10px;
+            margin-bottom:10px;
+            transition:0.3s;
+            font-size:16px;
+        }
+
+        .sidebar a:hover{
+            background:#1e293b;
+            color:white;
+        }
+
+        .sidebar i{
+            margin-right:10px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content{
+            margin-left:260px;
+            width:100%;
+            min-height:100vh;
+            padding:40px;
+        }
+
+        .page-header{
+            margin-bottom:30px;
+        }
+
+        .page-header h1{
+            font-size:42px;
+            color:#0f172a;
+            margin-bottom:8px;
+        }
+
+        .page-header p{
+            color:#64748b;
+            font-size:16px;
+        }
+
+        /* FORM */
+
+        .form-container{
+            background:white;
+            padding:35px;
+            border-radius:24px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.06);
+            max-width:750px;
+        }
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:10px;
+            font-weight:600;
+            color:#0f172a;
+            font-size:15px;
+        }
+
+        .form-group label i{
+            margin-right:8px;
+            color:#2563eb;
+        }
+
+        .form-control{
+            width:100%;
+            height:55px;
+            border:1px solid #cbd5e1;
+            border-radius:14px;
+            padding:0 18px;
+            font-size:15px;
+            transition:0.3s;
+            background:#f8fafc;
+        }
+
+        .form-control:focus{
+            border-color:#2563eb;
+            outline:none;
+            background:white;
+            box-shadow:0 0 0 4px rgba(37,99,235,0.10);
+        }
+
+        .save-btn{
+            width:100%;
+            height:58px;
+            border:none;
+            border-radius:16px;
+            background:#2563eb;
+            color:white;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .save-btn:hover{
+            background:#1d4ed8;
+            transform:translateY(-2px);
+        }
+
+        .save-btn i{
+            margin-right:8px;
+        }
+
+        @media(max-width:900px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:0;
+                padding:20px;
+            }
+
+            .form-container{
+                padding:25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>
+        <i class="fa-solid fa-building-columns"></i>
+        RD System
+    </h2>
+
+    <a href="/admin/dashboard">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+    </a>
+
+    
+    <a href="/add-account">
+        <i class="fa-solid fa-user-plus"></i>
+        Add Account
+    </a>
+
+    <a href="/view-accounts">
+        <i class="fa-solid fa-users"></i>
+        View Accounts
+    </a>
+
+    
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <div class="page-header">
+
+        <h1>Add New RD Account</h1>
+
+        <p>
+            Create recurring deposit account for customer
+        </p>
+
+    </div>
+
+    <div class="form-container">
+
+        <form action="/save-account"
+              method="post">
+
+            <!-- CUSTOMER NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fa-solid fa-user"></i>
+                    Customer Name
+                </label>
+
+                <input type="text"
+                       name="customerName"
+                       class="form-control"
+                       placeholder="Enter customer name"
+                       required>
+
+            </div>
+
+            <!-- MOBILE -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fa-solid fa-phone"></i>
+                    Mobile Number
+                </label>
+
+                <input type="text"
+                       name="mobile"
+                       class="form-control"
+                       placeholder="Enter 10 digit mobile number"
+                       maxlength="10"
+                       pattern="[0-9]{10}"
+                       oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                       required>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fa-solid fa-envelope"></i>
+                    Email Address
+                </label>
+
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Enter email address"
+                       required>
+
+            </div>
+
+            <!-- MONTHLY DEPOSIT -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Monthly Deposit
+                </label>
+
+                <input type="number"
+                       name="monthlyDeposit"
+                       class="form-control"
+                       placeholder="Enter monthly deposit"
+                       min="100"
+                       required>
+
+            </div>
+
+          <div class="form-group">
+
+    <label>
+        <i class="fa-solid fa-calendar-days"></i>
+        Duration (Months)
+    </label>
+
+   <input type="number"
+       name="duration"
+       class="form-control"
+       placeholder="Enter duration in months"
+       min="1"
+       required>
+
+
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Status
+                </label>
+
+                <select name="status"
+                        class="form-control">
+
+                    <option value="ACTIVE">
+                        ACTIVE
+                    </option>
+
+                    <option value="CLOSED">
+                        CLOSED
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="save-btn">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Account
+
+            </button>
+
+</div>
+
+            </div>
+    </div>
+
+
+</body>
+
+</html>
